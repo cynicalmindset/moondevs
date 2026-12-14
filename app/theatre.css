@@ -1,0 +1,228 @@
+body:has(.theatre) {
+  background: #0c0b0a;
+}
+body:has(.theatre) header {
+  height: 76px;
+  padding: 0 3%;
+  border-color: #ffffff29;
+  background: #0e0d0c;
+}
+body:has(.theatre) header .primary {
+  background: #ff542e;
+  color: white;
+  border-radius: 6px;
+}
+body:has(.theatre) header nav {
+  border: none;
+  background: none;
+  gap: 12px;
+}
+body:has(.theatre) header nav button {
+  border-radius: 5px;
+}
+.theatre {
+  height: calc(100svh - 76px);
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 35%, #38322c, #100f0e 71%);
+}
+.theatre canvas,
+.shade {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.theatre canvas:active {
+  cursor: grabbing;
+}
+.shade {
+  pointer-events: none;
+  background:
+    linear-gradient(
+      #090807ec,
+      transparent 19%,
+      transparent 43%,
+      #08070750 53%,
+      #090807df 78%,
+      #090807 98%
+    ),
+    radial-gradient(
+      ellipse at 50% 43%,
+      transparent 32%,
+      #09080766 74%,
+      #090807df
+    );
+}
+.topline,
+.controls,
+.controls div,
+.controls > span,
+.topline span,
+.state {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.topline,
+.controls {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.theatre button {
+  pointer-events: auto;
+  color: #fff9ed;
+}
+.topline {
+  top: 20px;
+}
+.topline span,
+.controls > span,
+.state,
+.caption .meta {
+  font: 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #eee6da;
+}
+.topline i,
+.state i {
+  background: #ff572c;
+  box-shadow: 0 0 15px #ff4213;
+}
+.topline button,
+.controls button {
+  border: 1px solid #ffffff55;
+  background: #09090977;
+}
+.theatre button:hover {
+  background: #fff2;
+}
+.caption {
+  position: absolute;
+  bottom: 15%;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+.caption h2 {
+  margin: 12px auto 17px;
+  max-width: 94%;
+  width: fit-content;
+}
+.caption h2 button {
+  font: 400 clamp(68px, min(10vw, 15vh), 185px)/0.95 "Instrument Serif";
+  letter-spacing: -0.045em;
+  height: auto;
+  padding: 0;
+  overflow-wrap: anywhere;
+  text-shadow: 0 4px 35px #0006;
+  max-height: 2em;
+  overflow: hidden;
+  display: block;
+}
+.caption h2 button:hover {
+  background: none;
+  color: #ffd8c3;
+}
+.caption h2 svg {
+  width: 0.28em;
+  height: 0.28em;
+  vertical-align: top;
+  margin: 0.18em 0 0 0.22em;
+  stroke-width: 1.3;
+}
+.state {
+  justify-content: center;
+  font-size: 10px;
+}
+.controls {
+  bottom: 3%;
+  border-top: 1px solid #fff3;
+  padding-top: 18px;
+}
+.controls div {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 22px;
+}
+.controls div button {
+  width: 42px;
+  padding: 0;
+}
+.controls code {
+  font-size: 14px;
+}
+.controls code span {
+  color: #aaa;
+}
+@media (max-width: 760px) {
+  body:has(.theatre) header {
+    height: 126px;
+    padding: 18px 5% 0;
+    align-items: start;
+  }
+  body:has(.theatre) header nav {
+    top: 72px;
+    gap: 0;
+  }
+  .theatre {
+    height: calc(100svh - 126px);
+  }
+  .controls > span {
+    display: none;
+  }
+  .controls div {
+    position: static;
+    transform: none;
+    gap: 10px;
+  }
+  .controls,
+  .topline {
+    left: 5%;
+    right: 5%;
+  }
+  .caption {
+    bottom: 19%;
+  }
+  .caption h2 button {
+    font-size: clamp(42px, 16vw, 85px);
+  }
+  .caption .meta,
+  .topline span {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+  .topline {
+    top: 12px;
+  }
+  .controls {
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .theatre .caption h2 button {
+    font-size: 13.8vw;
+  }
+  .caption h2 {
+    margin: 12px auto 18px;
+  }
+  .theatre .shade {
+    background: linear-gradient(
+      #090807d0,
+      transparent 24%,
+      transparent 47%,
+      #080707bc 63%,
+      #090807 90%
+    );
+  }
+}

@@ -1,0 +1,68 @@
+#forma header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(18px);
+  background: #0d0c0bf2;
+}
+#forma .chapters {
+  padding-bottom: 0;
+}
+#releases,
+#calendar {
+  scroll-margin-top: 78px;
+}
+#calendar {
+  padding-top: 6vh;
+  border-top: 1px solid #ffffff22;
+}
+#releases {
+  padding-bottom: 10vh;
+}
+.keep-going {
+  padding: 12vh 0 4vh;
+  text-align: center;
+  font: 11px monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ccc;
+}
+.keep-going span {
+  display: block;
+  font-size: 24px;
+  margin-top: 12px;
+  animation: fall 1.6s ease-in-out infinite;
+}
+@keyframes fall {
+  50% {
+    transform: translateY(8px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #forma :is(.card, .marquee, .dates article, .catalog section),
+    .chapters .agenda button {
+      animation: arrive linear both !important;
+      animation-timeline: view() !important;
+      animation-range: entry 0% entry 90% !important;
+    }
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        translate: 0 42px;
+        scale: 0.97;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+  }
+}
+@media (max-width: 760px) {
+  #calendar,
+  #releases {
+    scroll-margin-top: 128px;
+  }
+}

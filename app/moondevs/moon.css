@@ -1,0 +1,526 @@
+﻿.moon-site {
+  --paper-color: #f8f5ec;
+  --ink: #211f1c;
+  --blue: #294abc;
+  background: var(--paper-color);
+  color: var(--ink);
+  position: relative;
+  isolation: isolate;
+}
+.moon-site a {
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.moon-site a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.moon-site code,
+.md-guide,
+.md-bar button,
+.md-bar > a:first-child {
+  font:
+    11px "DM Sans Variable",
+    sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.moon-site em {
+  font:
+    italic 1em/1 "Instrument Serif",
+    serif;
+  letter-spacing: -0.04em;
+  color: inherit;
+}
+.md-bar {
+  position: sticky;
+  top: 0;
+  height: 0;
+  padding: 0 3vw;
+  display: flex;
+  justify-content: space-between;
+  z-index: 6;
+  mix-blend-mode: difference;
+  color: white;
+}
+.md-bar > * {
+  height: 44px;
+  transform: translateY(17px);
+  pointer-events: auto;
+}
+.md-bar button {
+  color: white;
+  padding: 0;
+}
+.md-bar .md-logo {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 17px);
+  font: 32px "Instrument Serif";
+  letter-spacing: -0.1em;
+}
+.md-logo span {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  box-shadow: inset 6px -3px white;
+}
+.md-track {
+  height: 580svh;
+}
+.md-track.with-intro {
+  height: 810svh;
+}
+.md-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #090909;
+  --close: 0;
+  --credit: 0;
+  --paper: 1;
+  --headline: 1;
+  --ring: 0;
+  --reveal: 0;
+  --float: 0;
+  --guide: 1;
+}
+.with-intro .md-stage {
+  --paper: 0;
+}
+.md-first,
+.md-second,
+.paper,
+.question,
+.md-stage h1,
+.md-statement,
+.md-guide,
+.fragment {
+  position: absolute;
+}
+.md-first,
+.md-second {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  letter-spacing: -0.075em;
+  line-height: 0.95;
+  font-size: min(15vw, 27svh);
+  transform: translateY(calc(-50% - var(--close) * 10vh));
+  opacity: calc(1 - var(--close));
+}
+.md-second {
+  font-size: min(12vw, 23svh);
+  opacity: var(--credit);
+  transform: translateY(calc(-50% + (1 - var(--credit)) * 6vh));
+}
+.md-first em,
+.md-second em {
+  color: #ff805a;
+}
+.paper {
+  inset: 0;
+  background: var(--paper-color);
+  clip-path: circle(calc(var(--paper) * 75vmax) at 50% 50%);
+}
+.paper:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23g)' opacity='1' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.md-stage h1,
+.question {
+  left: 50%;
+  top: 50%;
+  text-align: center;
+  margin: 0;
+  animation: none;
+  white-space: nowrap;
+  font:
+    400 min(23vw, 29svh)/0.79 "Instrument Serif",
+    serif;
+  letter-spacing: -0.055em;
+  opacity: var(--headline);
+  transform: translate(-50%, calc(-50% - var(--float) * 21vh))
+    scale(calc(1 - var(--float) * 0.15));
+}
+.md-stage h1 em {
+  color: var(--blue);
+  line-height: 0.83;
+}
+.md-guide {
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  opacity: var(--guide);
+}
+.md-guide svg {
+  animation: fall 1.8s infinite;
+}
+.question {
+  opacity: var(--ring);
+  font-size: min(7.3vw, 10svh);
+  width: 100%;
+  line-height: 1;
+  transform: translate(-50%, calc(-50% + (1 - var(--ring)) * 8vh));
+}
+.question em,
+.md-head em {
+  color: var(--blue);
+}
+.fragment,
+.case-image {
+  overflow: hidden;
+  container-type: size;
+}
+.fragment {
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+.fragment.expand {
+  z-index: 1;
+}
+.square-photo,
+.wide-photo {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(102cqw, 102cqh);
+  aspect-ratio: 1;
+  background-image: url("/studio.png");
+  background-size: 300% 300%;
+}
+.wide-photo {
+  aspect-ratio: 1.6;
+  width: max(102cqw, 164cqh);
+  background-image: url("/takes.png");
+  background-size: 200% 200%;
+}
+.md-statement {
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: flex-end;
+  padding: 7vw;
+  background: linear-gradient(transparent, #0b0c0ddd);
+  color: white;
+  opacity: var(--reveal);
+}
+.md-statement > * {
+  transform: translateY(calc(80px - 80px * var(--reveal)));
+}
+.md-statement h2,
+.md-head h2,
+.case-text h3,
+.md-end > a {
+  font:
+    400 clamp(58px, 8vw, 160px)/0.96 "Instrument Serif",
+    serif;
+  letter-spacing: -0.04em;
+  margin: 24px 0;
+}
+.md-statement p,
+.case-text p {
+  font-size: clamp(18px, 1.55vw, 32px);
+  max-width: 34em;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  margin: 0;
+}
+.md-head {
+  text-align: center;
+  padding: 16vh 4vw;
+}
+.md-head h2 {
+  font-size: clamp(65px, 12vw, 230px);
+}
+.md-projects article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 85svh;
+  align-items: center;
+  position: relative;
+  gap: 7vw;
+  padding: 4vw 8vw;
+}
+.case-image {
+  height: 76svh;
+}
+.md-projects article:nth-child(odd) .case-image {
+  order: 2;
+}
+.md-results {
+  background: #1e2e60;
+  color: #faf4df;
+  padding: 0 8vw 10vh;
+}
+.md-results em {
+  color: #f6cd83;
+}
+.md-results article {
+  border-top: 1px solid #ffffff55;
+  padding: 7vh 0;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 22px;
+}
+.md-results strong {
+  font-size: clamp(22px, 2vw, 42px);
+  letter-spacing: -0.04em;
+}
+.md-results blockquote {
+  margin: 0 0 24px;
+  font: 400 clamp(33px, 4.3vw, 88px)/1.07 "Instrument Serif";
+  letter-spacing: -0.02em;
+}
+.md-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 15vh 4vw 4vh;
+}
+.md-end > a {
+  font-size: 13vw;
+  margin: 6vh 0 17vh;
+}
+.md-end > a svg {
+  width: 0.66em;
+  height: 0.66em;
+  stroke-width: 1;
+}
+.md-end div {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.md-menu {
+  background: var(--paper-color);
+  color: var(--ink);
+  width: min(560px, 92vw);
+}
+.md-menu button {
+  margin-left: auto;
+  color: var(--ink);
+}
+.md-menu a {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-top: 1px solid #211f1c44;
+  font: 36px "Instrument Serif";
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .case-image {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 53%;
+    }
+    .case-image span {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .case-text,
+    .md-results article,
+    .md-head,
+    .md-end > a {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    @keyframes uncover {
+      from {
+        clip-path: inset(24% 30%);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes drift {
+      from {
+        transform: translate(-50%, -44%) scale(1.2);
+      }
+      to {
+        transform: translate(-50%, -56%) scale(1.18);
+      }
+    }
+    @keyframes rise {
+      from {
+        opacity: 0.02;
+        translate: 0 55px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+}
+@media (max-width: 720px) {
+  .md-stage h1 {
+    font-size: min(36vw, 24svh);
+  }
+  .md-bar {
+    padding: 0 5vw;
+  }
+  .md-bar .md-logo {
+    font-size: 26px;
+  }
+  .question {
+    font-size: 10vw;
+  }
+  .md-statement {
+    padding: 8vw 6vw 12vh;
+  }
+  .md-statement h2 {
+    font-size: 12vw;
+  }
+  .md-head {
+    padding: 12vh 4vw;
+  }
+  .md-projects article,
+  .md-results article {
+    display: block;
+  }
+  .md-projects article {
+    padding: 0 6vw 12vh;
+    min-height: 0;
+  }
+  .case-image {
+    height: 54svh;
+    margin-bottom: 35px;
+  }
+  .md-results strong {
+    display: block;
+    margin-bottom: 26px;
+  }
+  .md-end code {
+    font-size: 9px;
+  }
+  .md-end div code {
+    order: 3;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-track,
+  .md-track.with-intro,
+  .md-stage {
+    height: auto;
+  }
+  .md-stage {
+    position: relative;
+  }
+  .md-first,
+  .md-second,
+  .paper,
+  .md-stage h1,
+  .question,
+  .md-statement {
+    position: relative;
+    opacity: 1;
+    inset: auto;
+    transform: none;
+    clip-path: none;
+    padding: 14vh 0;
+  }
+  .fragment,
+  .md-guide {
+    display: none;
+  }
+  .md-statement {
+    background: #1e2e60;
+    padding: 12vh 6vw;
+  }
+  .md-statement > * {
+    transform: none;
+  }
+}
+.md-track {
+  position: relative;
+}
+#moon-start {
+  position: absolute;
+  top: 0;
+}
+.with-intro #moon-start {
+  top: 230svh;
+}
+.metric {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: clamp(90px, 10vw, 170px);
+  aspect-ratio: 1;
+  margin-top: 25px;
+  color: #f6cd83;
+  font: clamp(35px, 4vw, 70px) "Instrument Serif";
+}
+.metric svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  stroke: currentColor;
+  stroke-width: 1;
+  fill: none;
+  transform: rotate(-90deg);
+  stroke-dasharray: 1;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .metric circle {
+      animation: trace linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+    @keyframes trace {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+}
+@media (max-width: 720px) {
+  .md-results strong {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .metric {
+    margin: 0;
+    width: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .with-intro #moon-start {
+    top: 0;
+  }
+}

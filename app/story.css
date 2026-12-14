@@ -1,0 +1,150 @@
+﻿.story {
+  position: relative;
+  overflow: hidden;
+}
+.intro-cut {
+  min-height: clamp(380px, 32vw, 680px);
+  display: grid;
+  align-items: center;
+  margin-top: 6vw;
+}
+.cinema-still {
+  background: url(/story.png) 79% 0 / auto 201%;
+  position: absolute;
+  inset: 0;
+}
+.intro-cut .cinema-still:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #080909e6, transparent 72%),
+    linear-gradient(#090909, transparent 15%, transparent 85%, #090909);
+}
+.dialogue {
+  position: relative;
+  margin: 3vw 7vw;
+}
+.story code,
+.date-line code {
+  font: 11px monospace;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #ffc39a;
+  overflow-wrap: anywhere;
+}
+.story p,
+.date-line p {
+  font-size: clamp(32px, 4.5vw, 95px);
+  letter-spacing: -0.055em;
+  line-height: 1.03;
+  margin: 22px 0;
+  overflow-wrap: anywhere;
+}
+.intro-cut p {
+  max-width: 52%;
+}
+.reply {
+  padding: 15px 22px;
+  border-radius: 20px 20px 20px 3px;
+  background: #ffffff18;
+  backdrop-filter: blur(20px);
+  width: fit-content;
+  font-size: 17px;
+}
+.reply small {
+  margin: 0 0 5px;
+  color: #ffc39a;
+}
+.last-cut,
+.date-line {
+  text-align: center;
+}
+.date-line {
+  padding: 5vh 0 8vh;
+}
+.date-line button {
+  margin: auto;
+  max-width: 95%;
+  height: auto;
+  padding: 10px 18px;
+  overflow-wrap: anywhere;
+  border: 1px solid #fff3;
+}
+.last-cut small {
+  justify-content: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.last-cut .cinema-still {
+  position: relative;
+  height: clamp(280px, 26vw, 570px);
+  background-position: 50% 100%;
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+.dates .show[data-selected="true"] {
+  box-shadow: inset 0 0 0 2px #ff7048;
+}
+.dates .show[data-selected="true"]:after {
+  border: 2px solid #ff7048;
+  border-radius: 8px;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story .dialogue,
+    .date-line,
+    .reply,
+    .last-cut .cinema-still,
+    .voices {
+      animation: story-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes story-in {
+      from {
+        opacity: 0.08;
+        translate: 0 50px;
+        filter: blur(2px);
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        filter: none;
+      }
+    }
+  }
+}
+@media (max-width: 700px) {
+  .intro-cut {
+    align-items: end;
+    min-height: 480px;
+  }
+  .intro-cut .cinema-still {
+    background-position: 83% top;
+    height: 320px;
+  }
+  .intro-cut .cinema-still:after {
+    background: linear-gradient(
+      #090909,
+      transparent 12%,
+      transparent 44%,
+      #090909
+    );
+  }
+  .intro-cut p {
+    max-width: 100%;
+  }
+  .last-cut .dialogue {
+    margin-bottom: 35px;
+  }
+  .last-cut .cinema-still {
+    height: 205px;
+  }
+  .reply {
+    font-size: 15px;
+  }
+  .date-line p em {
+    display: block;
+  }
+}
+

@@ -1,0 +1,1 @@
+var e=`/assets/resume-CkHfb1JW.pdf`,t=`/assets/grid-DQg6w9ma.png`,n=`/assets/miki-BDxz8MG0.png`,r=`/assets/kairos-Yyaq1qW4.png`;export{e as i,n,t as r,r as t};
